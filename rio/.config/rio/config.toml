@@ -111,3 +111,10 @@ dim-blue = "#7090c8"
 dim-magenta = "#c99bbe"
 dim-cyan = "#72b0a5"
 dim-white = "#8e95ad"
+
+# Rio starts the editor directly, without a shell, so it gets the bare GUI PATH
+# and Neovim cannot find Homebrew tools such as fzf. A login zsh loads
+# ~/.zprofile first. Rio appends the config path as the last argument ($1).
+[editor]
+program = "/bin/zsh"
+args = ["--login", "-c", 'exec nvim "$@"', "nvim"]
