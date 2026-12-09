@@ -1,25 +1,277 @@
+/* Catppuccin Latte (light) and Macchiato (dark), matching the Rio terminal theme */
+:root {
+    --ctp-rosewater: #dc8a78;
+    --ctp-pink: #ea76cb;
+    --ctp-mauve: #8839ef;
+    --ctp-red: #d20f39;
+    --ctp-maroon: #e64553;
+    --ctp-peach: #fe640b;
+    --ctp-yellow: #df8e1d;
+    --ctp-green: #40a02b;
+    --ctp-teal: #179299;
+    --ctp-sky: #04a5e5;
+    --ctp-sapphire: #209fb5;
+    --ctp-blue: #1e66f5;
+    --ctp-lavender: #7287fd;
+    --ctp-text: #4c4f69;
+    --ctp-subtext1: #5c5f77;
+    --ctp-subtext0: #6c6f85;
+    --ctp-overlay2: #7c7f93;
+    --ctp-overlay1: #8c8fa1;
+    --ctp-overlay0: #9ca0b0;
+    --ctp-surface2: #acb0be;
+    --ctp-surface1: #bcc0cc;
+    --ctp-surface0: #ccd0da;
+    --ctp-base: #eff1f5;
+    --ctp-mantle: #e6e9ef;
+    --ctp-crust: #dce0e8;
+}
+
 @media (prefers-color-scheme: dark) {
     :root {
-        --bg-primary: #0d1117;
-        --bg-secondary: #161b22;
-        --bg-tertiary: #262c36;
-        --bg-code: #262c36;
-
-        --text-primary: #e6edf3;
-        --text-secondary: #9198a1;
-        --text-tertiary: #e6edf3;
-        --text-link: #4493f8;
-
-        --border-regular: #3d444d;
-        --border-muted: #30363d;
+        --ctp-rosewater: #f4dbd6;
+        --ctp-pink: #f5bde6;
+        --ctp-mauve: #c6a0f6;
+        --ctp-red: #ed8796;
+        --ctp-maroon: #ee99a0;
+        --ctp-peach: #f5a97f;
+        --ctp-yellow: #eed49f;
+        --ctp-green: #a6da95;
+        --ctp-teal: #8bd5ca;
+        --ctp-sky: #91d7e3;
+        --ctp-sapphire: #7dc4e4;
+        --ctp-blue: #8aadf4;
+        --ctp-lavender: #b7bdf8;
+        --ctp-text: #cad3f5;
+        --ctp-subtext1: #b8c0e0;
+        --ctp-subtext0: #a5adcb;
+        --ctp-overlay2: #939ab7;
+        --ctp-overlay1: #8087a2;
+        --ctp-overlay0: #6e738d;
+        --ctp-surface2: #5b6078;
+        --ctp-surface1: #494d64;
+        --ctp-surface0: #363a4f;
+        --ctp-base: #24273a;
+        --ctp-mantle: #1e2030;
+        --ctp-crust: #181926;
     }
+}
+
+:root {
+    --bg-primary: var(--ctp-base);
+    --bg-secondary: var(--ctp-mantle);
+    --bg-tertiary: var(--ctp-surface0);
+    --bg-code: var(--ctp-surface0);
+    --bg-mark: var(--ctp-yellow);
+
+    --text-primary: var(--ctp-text);
+    --text-secondary: var(--ctp-subtext0);
+    --text-tertiary: var(--ctp-text);
+    --text-strong: var(--ctp-text);
+    --text-link: var(--ctp-blue);
+    --text-mark: var(--ctp-crust);
+
+    --border-regular: var(--ctp-surface1);
+    --border-muted: var(--ctp-surface0);
+    --selection: var(--ctp-surface2);
+
+    --icon-directory: var(--ctp-blue);
+    --icon-file: var(--ctp-overlay1);
+    --icon-chevron: var(--ctp-overlay1);
+
+    --syntax-text: var(--ctp-text);
+    --syntax-keyword: var(--ctp-mauve);
+    --syntax-entity: var(--ctp-blue);
+    --syntax-constant: var(--ctp-peach);
+    --syntax-string: var(--ctp-green);
+    --syntax-symbol: var(--ctp-peach);
+    --syntax-comment: var(--ctp-overlay2);
+    --syntax-entity-tag: var(--ctp-blue);
+    --syntax-storage-modifier-import: var(--ctp-text);
+    --syntax-markup-heading: var(--ctp-red);
+    --syntax-markup-list: var(--ctp-teal);
+    --syntax-markup-italic: var(--ctp-text);
+    --syntax-markup-bold: var(--ctp-text);
+    --syntax-markup-inserted-fg: var(--ctp-green);
+    --syntax-markup-inserted-bg: var(--ctp-mantle);
+    --syntax-markup-deleted-fg: var(--ctp-red);
+    --syntax-markup-deleted-bg: var(--ctp-mantle);
+
+    --alert-note: var(--ctp-blue);
+    --alert-tip: var(--ctp-green);
+    --alert-important: var(--ctp-mauve);
+    --alert-warning: var(--ctp-yellow);
+    --alert-caution: var(--ctp-red);
+}
+
+html {
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+body {
+    padding: 2.5rem clamp(1.25rem, 5vw, 4rem) 6rem;
+}
+
+.content-markdown {
+    max-width: 44rem;
+}
+
+::selection {
+    background: var(--selection);
+}
+
+p, ul, ol, blockquote, table, pre, dl, .alert {
+    margin-top: 0;
+    margin-bottom: 1.15em;
+}
+
+p, li {
+    text-wrap: pretty;
+}
+
+li + li, li > ul, li > ol {
+    margin-top: 0.35em;
+}
+
+ul, ol {
+    padding-left: 1.5em;
+}
+
+li::marker {
+    color: var(--ctp-overlay1);
+}
+
+strong, b {
+    color: var(--text-strong);
+    font-weight: 600;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    line-height: 1.3;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    margin: 2.2em 0 0.7em;
+}
+
+h1 {
+    color: var(--ctp-red);
+    font-size: 2em;
+    margin-top: 0.6em;
+}
+
+h2 {
+    color: var(--ctp-peach);
+    font-size: 1.45em;
+}
+
+h3 {
+    color: var(--ctp-yellow);
+    font-size: 1.2em;
+}
+
+h4, h5, h6 {
+    font-size: 1em;
+}
+
+h4 { color: var(--ctp-green); }
+h5 { color: var(--ctp-sapphire); }
+h6 { color: var(--ctp-lavender); }
+
+h1, h2 {
+    border-bottom: 1px solid var(--border-muted);
+    padding-bottom: 0.35em;
+}
+
+a {
+    text-underline-offset: 0.2em;
+}
+
+code, pre, kbd {
+    font-family: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:not(pre) > code {
+    color: var(--ctp-peach);
+}
+
+code {
+    font-size: 0.86em;
+    padding: 0.15em 0.35em;
+    border-radius: 4px;
+}
+
+pre {
+    font-size: 0.9em;
+    line-height: 1.55;
+    padding: 1em 1.2em;
+    border-radius: 8px;
+    border: 1px solid var(--border-muted);
+}
+
+pre > code {
+    font-size: inherit;
+}
+
+blockquote {
+    color: var(--ctp-subtext1);
+    border-left: 3px solid var(--ctp-lavender);
+    padding: 0.1em 1.1em;
+}
+
+table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    font-size: 0.94em;
+    line-height: 1.5;
+}
+
+th, td {
+    padding: 0.5em 0.9em;
+    border: 1px solid var(--border-muted);
+}
+
+th {
+    background-color: var(--bg-secondary);
+    color: var(--ctp-lavender);
+    font-weight: 600;
+    text-align: left;
+}
+
+tr:nth-child(even) {
+    background-color: transparent;
+}
+
+hr {
+    border-top: 1px solid var(--ctp-surface1);
+    margin: 2.5em 0;
 }
 
 img.plantuml {
     display: block;
     max-width: 100%;
-    margin: 1em 0;
+    margin: 1.5em 0;
     padding: 12px;
-    border-radius: 6px;
+    border-radius: 8px;
     background: white;
+}
+
+@media (prefers-color-scheme: dark) {
+    img.plantuml, .content-markdown img:not([src$=".svg"]) {
+        filter: brightness(0.88);
+    }
+}
+
+blockquote > :last-child, li > :last-child {
+    margin-bottom: 0;
+}
+
+@media (prefers-color-scheme: light) {
+    :not(pre) > code {
+        color: var(--ctp-red);
+        background-color: var(--ctp-mantle);
+    }
 }
