@@ -1,6 +1,6 @@
 # dotfiles
 
-Personal macOS development environment configuration for zsh, git, gitui, tmux, tmuxp, Alacritty, Ghostty, herdr, Vim, IdeaVim, Neovide, Karabiner, glow and Homebrew.
+Personal macOS development environment configuration for zsh, git, gitui, tmux, tmuxp, Alacritty, Ghostty, herdr, Vim, IdeaVim, Neovide, Karabiner, glow, Vivify and Homebrew.
 
 ## Stow packages
 
@@ -18,6 +18,7 @@ This repo is organised as top-level GNU Stow packages:
 - `glow/.config/glow/styles/dark-customised.json`
 - `neovide/.config/neovide/config.toml`
 - `karabiner/.config/karabiner/karabiner.json`
+- `vivify/.config/vivify/` (`config.json`, `style.css`, `plantuml.js`)
 - `vim/.vimrc`
 - `ideavim/.ideavimrc`
 
@@ -50,13 +51,13 @@ Preview the Stow operations:
 
 ```sh
 cd ~/dotfiles
-stow -nv zsh git gitui tmux vim ideavim neovide alacritty ghostty herdr karabiner glow
+stow -nv zsh git gitui tmux vim ideavim neovide alacritty ghostty herdr karabiner glow vivify
 ```
 
 If the dry-run is clean, apply it:
 
 ```sh
-stow -Sv zsh git gitui tmux vim ideavim neovide alacritty ghostty herdr karabiner glow
+stow -Sv zsh git gitui tmux vim ideavim neovide alacritty ghostty herdr karabiner glow vivify
 ```
 
 If you already have unmanaged files in `$HOME`, Stow will report conflicts instead of overwriting them. In that case, either:
@@ -162,6 +163,10 @@ herdr plugin install yankewei/herdr-focus-notify --yes
 The plugin calls `alerter`, which cannot deliver notifications on macOS 27. `herdr/.local/bin/alerter` is a stand-in that sends them through `terminal-notifier` (in `brew_formulae.txt`) and stores the plugin's focus command in each notification, so clicking one focuses its own pane. Remove it once [alerter#61](https://github.com/vjeantet/alerter/issues/61) or [herdr-focus-notify#34](https://github.com/yankewei/herdr-focus-notify/issues/34) is fixed.
 
 To jump to an agent from the keyboard, the agent sidebar is sorted by priority (`[ui] agent_panel_sort = "priority"`), so blocked and done agents sit at the top, and `prefix+shift+1..9` (`focus_agent`) focuses rows 1 to 9 of that list.
+
+## Vivify
+
+`vivify/.config/vivify/` configures [Vivify](https://github.com/jannis-baum/vivify), the Markdown previewer used from Neovim. `style.css` brightens the dark theme to GitHub's dark colours and puts diagrams on a white card. `plantuml.js` swaps each code block that starts with `@start` for an SVG from a local PlantUML server at `127.0.0.1:18080`; the Neovim config starts that server with the preview. If the server is not running, the blocks stay as code. Vivify reads these files when its server starts, so close the preview and wait about 10 seconds before reopening it after a change.
 
 ## Git, Ghostty, Glow and Neovide
 

@@ -1,0 +1,4 @@
+{
+  "styles": "style.css",
+  "scripts": "plantuml.js"
+}
