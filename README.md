@@ -1,6 +1,6 @@
 # dotfiles
 
-Personal macOS development environment configuration for zsh, git, gitui, tmux, tmuxp, Alacritty, Ghostty, herdr, Vim, IdeaVim, Neovide, Karabiner, glow, Vivify and Homebrew.
+Personal macOS development environment configuration for zsh, git, gitui, tmux, tmuxp, Claude Code, Alacritty, Ghostty, herdr, Vim, IdeaVim, Neovide, Karabiner, glow, Vivify and Homebrew.
 
 ## Stow packages
 
@@ -10,6 +10,7 @@ This repo is organised as top-level GNU Stow packages:
 - `git/.gitconfig`
 - `tmux/.tmux.conf`
 - `tmux/.local/bin/tmux-sessionizer`
+- `claude/.claude/keybindings.json`
 - `alacritty/.config/alacritty/alacritty.toml`
 - `ghostty/.config/ghostty/config`
 - `herdr/.config/herdr/config.toml`
@@ -44,20 +45,20 @@ Machine-specific and work-specific settings stay out of this repo, in untracked 
 Create the parent directories first:
 
 ```sh
-mkdir -p ~/.local/bin ~/.config/herdr ~/.config/gitui ~/.config/ghostty ~/.config/tmuxp ~/.config/neovide ~/.config/alacritty ~/.config/karabiner ~/.config/glow/styles
+mkdir -p ~/.local/bin ~/.claude ~/.config/herdr ~/.config/gitui ~/.config/ghostty ~/.config/tmuxp ~/.config/neovide ~/.config/alacritty ~/.config/karabiner ~/.config/glow/styles
 ```
 
 Preview the Stow operations:
 
 ```sh
 cd ~/dotfiles
-stow -nv zsh git gitui tmux vim ideavim neovide alacritty ghostty herdr karabiner glow vivify
+stow -nv zsh git gitui tmux claude vim ideavim neovide alacritty ghostty herdr karabiner glow vivify
 ```
 
 If the dry-run is clean, apply it:
 
 ```sh
-stow -Sv zsh git gitui tmux vim ideavim neovide alacritty ghostty herdr karabiner glow vivify
+stow -Sv zsh git gitui tmux claude vim ideavim neovide alacritty ghostty herdr karabiner glow vivify
 ```
 
 If you already have unmanaged files in `$HOME`, Stow will report conflicts instead of overwriting them. In that case, either:
