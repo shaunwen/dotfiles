@@ -17,6 +17,7 @@
             image.src = server + '~h' + toHex(source.trim());
             image.onerror = () => {
                 wrapper.dataset.plantumlFailed = 'true';
+                console.warn(`PlantUML server not reachable at ${server}; start it with :lua require('config.plugins.plantuml-server').ensure_running()`);
                 image.replaceWith(wrapper);
             };
             wrapper.replaceWith(image);

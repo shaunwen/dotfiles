@@ -51,6 +51,7 @@ nvm
 ollama
 pandoc
 parallel
+plantuml
 podman
 poppler
 postgresql@18
