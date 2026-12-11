@@ -39,6 +39,7 @@ export ZK_NOTEBOOK_DIR="${ZK_NOTEBOOK_DIR:-$HOME/Documents/myNotes}"
 # forgit configuration
 # export FORGIT_GLO_FORMAT="%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%ad) %C(bold blue)<%an>%Creset"
 # export FORGIT_PAGER='delta --side-by-side -w ${FZF_PREVIEW_COLUMNS:-$COLUMNS}'
+export FORGIT_FZF_DEFAULT_OPTS="--bind='ctrl-j:down,ctrl-k:up,ctrl-f:preview-page-down,ctrl-b:preview-page-up'"
 export FORGIT_LOG_FORMAT="%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%ai) %C(bold blue)<%an>%Creset"
 export FORGIT_LOG_GRAPH_ENABLE=false
 export FORGIT_CHECKOUT_BRANCH_BRANCH_GIT_OPTS='--sort=-committerdate'
