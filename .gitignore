@@ -2,9 +2,9 @@
 .idea
 .vscode
 
-# ~/.local/bin is a symlink into tmux/.local/bin, so tool installers (uv,
-# tree-sitter, ...) write into this repo. Keep the tracked sessionizer script
-# and ignore everything else that lands there.
+# ~/.local/bin is a real directory; stow links only tracked scripts into it.
+# Tool installers (uv, tree-sitter, claude-mem, ...) write their binaries there,
+# not here. Ignore anything else that lands in this folder by accident.
 tmux/.local/bin/*
 !tmux/.local/bin/tmux-sessionizer
 
