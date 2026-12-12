@@ -11,6 +11,7 @@ This repo is organised as top-level GNU Stow packages:
 - `tmux/.tmux.conf`
 - `tmux/.local/bin/tmux-sessionizer`
 - `claude/.claude/keybindings.json`
+- `claude/.claude/statusline-command.sh`
 - `alacritty/.config/alacritty/alacritty.toml`
 - `ghostty/.config/ghostty/config`
 - `herdr/.config/herdr/config.toml`
