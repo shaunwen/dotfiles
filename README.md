@@ -15,7 +15,6 @@ This repo is organised as top-level GNU Stow packages:
 - `alacritty/.config/alacritty/alacritty.toml`
 - `ghostty/.config/ghostty/config`
 - `herdr/.config/herdr/config.toml`
-- `herdr/.local/bin/alerter`
 - `gitui/.config/gitui/theme.ron`
 - `glow/.config/glow/styles/dark-customised.json`
 - `neovide/.config/neovide/config.toml`
@@ -160,9 +159,12 @@ The Alacritty config uses:
 
 ```sh
 herdr plugin install yankewei/herdr-focus-notify --yes
+herdr plugin update herdr-focus-notify --yes    # later updates
 ```
 
-The plugin calls `alerter`, which cannot deliver notifications on macOS 27. `herdr/.local/bin/alerter` is a stand-in that sends them through `terminal-notifier` (in `brew_formulae.txt`) and stores the plugin's focus command in each notification, so clicking one focuses its own pane. Remove it once [alerter#61](https://github.com/vjeantet/alerter/issues/61) or [herdr-focus-notify#34](https://github.com/yankewei/herdr-focus-notify/issues/34) is fixed.
+From v0.9.0 the plugin posts through `terminal-notifier` (in `brew_formulae.txt`) itself and stores its focus command in each notification, so clicking one focuses its own pane. It prefers `terminal-notifier` on macOS 27 and later, where `alerter` cannot deliver notifications ([alerter#61](https://github.com/vjeantet/alerter/issues/61)), as long as `terminal-notifier` is on herdr's `PATH`, which Homebrew's `bin` is. The `alerter` stand-in this repo used to ship in `herdr/.local/bin/` did the same job for older plugin versions and was removed once that fix was released ([herdr-focus-notify#34](https://github.com/yankewei/herdr-focus-notify/issues/34)).
+
+The plugin's notifications are silent. The only sound is herdr's own (`[ui.sound]`, on by default).
 
 To jump to an agent from the keyboard, the agent sidebar is sorted by priority (`[ui] agent_panel_sort = "priority"`), so blocked and done agents sit at the top, and `prefix+shift+1..9` (`focus_agent`) focuses rows 1 to 9 of that list.
 
