@@ -36,7 +36,7 @@ export CPPFLAGS="-I/opt/homebrew/opt/libffi/include"
 # Default notebook location; machines that keep the vault elsewhere override it
 # in ~/.zshenv.local or ~/.zshrc.local.
 export ZK_NOTEBOOK_DIR="${ZK_NOTEBOOK_DIR:-$HOME/Documents/myNotes}"
-# Where the claude-artifacts-backup skill saves; the folder must exist.
+# The backup-artifacts skill saves to claude-artifacts/ in here; this folder must exist.
 export CLAUDE_ARTIFACTS_BACKUP_DIR="${CLAUDE_ARTIFACTS_BACKUP_DIR:-$HOME/workspace/backups}"
 # forgit configuration
 # export FORGIT_GLO_FORMAT="%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%ad) %C(bold blue)<%an>%Creset"
